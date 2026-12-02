@@ -22,7 +22,7 @@ function readVampireVersion() {
     tag: '',
     ref: '',
   };
-  const versionPath = path.resolve(__dirname, '..', 'vampire-version.env');
+  const versionPath = path.resolve(__dirname, 'static', 'vampire-runner', 'vampire-version.env');
   if (!fs.existsSync(versionPath)) return fallback;
   const raw = fs.readFileSync(versionPath, 'utf8');
   const entries = Object.fromEntries(

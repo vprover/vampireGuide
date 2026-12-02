@@ -1,5 +1,5 @@
-docusaurus-site/static/vampire-runner/vampire.js
-docusaurus-site/static/vampire-runner/vampire.wasm
+docusaurus-site/static/vampire-runner/
+docusaurus-site/static/animations/
 docusaurus-site/node_modules
 .emcache
 vampire
