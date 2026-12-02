@@ -7,16 +7,16 @@ static="$PWD/docusaurus-site/static"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-if [[ -n "${VAMPIRE_WASM_TARBALL:-}" ]]; then
-  cp "$VAMPIRE_WASM_TARBALL" "$work/vampire-wasm.tgz"
+if [[ -n "${VAMPIRE_WASM_ARCHIVE:-}" ]]; then
+  cp "$VAMPIRE_WASM_ARCHIVE" "$work/vampire-wasm.zip"
 else
   curl --fail --location --silent --show-error --retry 3 \
-    "$VAMPIRE_WASM_REPO/releases/download/v$VAMPIRE_WASM_VERSION/vampire-wasm-$VAMPIRE_WASM_VERSION.tgz" \
-    -o "$work/vampire-wasm.tgz"
+    "$VAMPIRE_WASM_REPO/releases/download/v$VAMPIRE_WASM_VERSION/vampire-wasm.zip" \
+    -o "$work/vampire-wasm.zip"
 fi
 
 mkdir "$work/wasm" "$work/animations"
-tar -xzf "$work/vampire-wasm.tgz" -C "$work/wasm" --strip-components=2 package/dist/
+unzip -q "$work/vampire-wasm.zip" -d "$work/wasm"
 if [[ -n "${TPTP_MANIM_DIR:-}" ]]; then
   cp "$TPTP_MANIM_DIR"/animations/* "$work/animations/"
 else
