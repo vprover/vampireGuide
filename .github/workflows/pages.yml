@@ -32,28 +32,8 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
 
-      # Ensure `python` is available for buildVampireWasm.sh
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      # Emscripten toolchain (emcc, emcmake, emconfigure, etc.)
-      - name: Setup Emscripten
-        uses: mymindstorm/setup-emsdk@v14
-
-      - name: Verify toolchains
-        run: |
-          emcc -v
-          node -v
-          npm -v
-
-      # Build your WASM at repo root
-      - name: Make build script executable
-        run: chmod +x ./buildVampireWasm.sh
-
-      - name: Build WASM
-        run: ./buildVampireWasm.sh
+      - name: Install Vampire WASM and animation assets
+        run: ./scripts/install-extracted-assets.sh
 
       # Install & build Docusaurus (in subfolder)
       - name: Install deps

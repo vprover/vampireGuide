@@ -1,13 +1,16 @@
-# <a href="https://vprover.github.io/vampireGuide">Vampire Guide</a>
+# [Vampire Guide](https://vprover.github.io/vampireGuide)
 
-This repository contains source code and documentation for VampireGuide,
-an online platform for the first-order theorem prover Vampire.
+An online guide and playground for the first-order theorem prover Vampire.
 
+The Guide uses [Vampire WASM](https://github.com/jackeown/vampire-wasm) for the browser prover and [TPTP Manim](https://github.com/jackeown/tptp-manim) for the concept animations. GitHub Pages installs the pinned artifacts listed in `extracted-assets.env` before building the site.
 
+For local development, install the same artifacts before starting Docusaurus:
 
----
-### Web Assembly (WASM) build of Vampire:
-- `buildVampireWasm.sh` clones the <a href="https://github.com/vprover/vampire">vampire repository</a> and uses these scripts to finish building the `vampire.wasm` and `vampire.js` files
-  - `editCMakeLists.sh` - edits the CMakeLists.txt cmake vampire build file to support Emscripten/WASM build.
-  - `smallWasmBuild.sh` - runs emcmake to build a wasm version of vampire for running in the browser.
-- `vampire-runner.js` provides the user-friendly JS interface for calling Vampire in the browser.
+```sh
+./scripts/install-extracted-assets.sh
+cd docusaurus-site
+npm ci
+npm start
+```
+
+Set `VAMPIRE_WASM_TARBALL` to an absolute path to a local `npm pack` tarball and `TPTP_MANIM_DIR` to an absolute path to a local animation checkout to develop against unpublished changes.
