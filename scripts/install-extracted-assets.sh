@@ -7,16 +7,16 @@ static="$PWD/docusaurus-site/static"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-if [[ -n "${VAMPIRE_WASM_ARCHIVE:-}" ]]; then
-  cp "$VAMPIRE_WASM_ARCHIVE" "$work/vampire-wasm.zip"
+mkdir "$work/wasm" "$work/animations"
+if [[ -n "${VAMPIRE_WASM_DIR:-}" ]]; then
+  cp "$VAMPIRE_WASM_DIR/"{vampire.min.js,vampire-version.env} "$work/wasm/"
 else
-  curl --fail --location --silent --show-error --retry 3 \
-    "$VAMPIRE_WASM_REPO/releases/download/v$VAMPIRE_WASM_VERSION/vampire-wasm.zip" \
-    -o "$work/vampire-wasm.zip"
+  release="$VAMPIRE_WASM_REPO/releases/download/v$VAMPIRE_WASM_VERSION"
+  for asset in vampire.min.js vampire-version.env; do
+    curl --fail --location --silent --show-error --retry 3 "$release/$asset" -o "$work/wasm/$asset"
+  done
 fi
 
-mkdir "$work/wasm" "$work/animations"
-unzip -q "$work/vampire-wasm.zip" -d "$work/wasm"
 if [[ -n "${TPTP_MANIM_DIR:-}" ]]; then
   cp "$TPTP_MANIM_DIR"/animations/* "$work/animations/"
 else
@@ -27,10 +27,8 @@ else
 fi
 
 mkdir -p "$static/vampire-runner" "$static/animations"
-cp "$work/wasm/"{script.js,worker.js,vampire.js,vampire.wasm,vampire-version.env,LICENCE,AUTHORS} "$static/vampire-runner/"
-if [[ -f "$work/wasm/CaDiCaL-LICENSE" ]]; then
-  cp "$work/wasm/CaDiCaL-LICENSE" "$static/vampire-runner/"
-fi
+cp "$work/wasm/vampire.min.js" "$static/vampire-runner/script.js"
+cp "$work/wasm/vampire-version.env" "$static/vampire-runner/"
 for concept in cnf-conversion first-order-resolution given-clause-selection; do
   cp "$work/animations/$concept.mp4" "$work/animations/$concept-poster.png" "$static/animations/"
 done

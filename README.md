@@ -13,4 +13,4 @@ npm ci
 npm start
 ```
 
-Set `VAMPIRE_WASM_ARCHIVE` to an absolute path to a local `vampire-wasm.zip` bundle and `TPTP_MANIM_DIR` to an absolute path to a local animation checkout to develop against unpublished changes.
+Set `VAMPIRE_WASM_DIR` to an absolute path to a Vampire WASM build directory and `TPTP_MANIM_DIR` to an absolute path to a local animation checkout to develop against unpublished changes.
